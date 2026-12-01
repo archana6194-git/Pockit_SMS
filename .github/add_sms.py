@@ -1,4 +1,4 @@
-import os
+import os, shutil
 app = os.environ['APP_ID']
 d = 'android/app/src/main/java/' + app.replace('.', '/')
 os.makedirs(d, exist_ok=True)
@@ -14,7 +14,7 @@ public class MainActivity extends BridgeActivity {
 ''' % app)
 p = 'android/app/src/main/AndroidManifest.xml'
 x = open(p).read()
-perms = '<uses-permission android:name="android.permission.RECEIVE_SMS"/>\n    <uses-permission android:name="android.permission.READ_SMS"/>\n    '
+perms = '<uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <queries><intent><action android:name="android.speech.RecognitionService"/></intent></queries>\n    <uses-permission android:name="android.permission.RECEIVE_SMS"/>\n    <uses-permission android:name="android.permission.READ_SMS"/>\n    '
 rcv = ('<receiver android:name="%s.BankSmsPlugin$Rx" android:exported="true" android:permission="android.permission.BROADCAST_SMS">\n'
        '            <intent-filter android:priority="999"><action android:name="android.provider.Telephony.SMS_RECEIVED"/></intent-filter>\n'
        '        </receiver>\n    </application>') % app
