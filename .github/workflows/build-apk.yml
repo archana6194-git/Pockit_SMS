@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
 env:
+  # MUST match the package name of the Pockit APK already installed on phones
   APP_ID: com.example.pockit
 jobs:
   build:
@@ -17,7 +18,7 @@ jobs:
       - name: Create Capacitor Android project
         run: |
           npm init -y
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor-community/speech-recognition@6 @capacitor/filesystem@6 @capacitor/share@6
           npx cap init Pockit "$APP_ID" --web-dir=www
           npx cap add android
       - name: Add SMS plugin, permissions and receiver
@@ -41,6 +42,7 @@ jobs:
           else
             ./gradlew assembleDebug
             cp app/build/outputs/apk/debug/app-debug.apk ../Pockit.apk
+            echo "::warning::No keystore secret set: this debug APK cannot update an already installed Pockit."
           fi
       - uses: actions/upload-artifact@v4
         with: { name: Pockit-APK, path: Pockit.apk }
